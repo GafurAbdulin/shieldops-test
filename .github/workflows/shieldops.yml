@@ -1,0 +1,16 @@
+﻿name: ShieldOps Security Scan
+
+on: [push, pull_request]
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -X POST http://192.168.56.10:8080/generic-webhook-trigger/invoke?token=shieldops-trigger \
+          -H "Content-Type: application/json" \
+          -d '{
+            "repo_url": "https://github.com/${{ github.repository }}",
+            "commit_sha": "${{ github.sha }}",
+            "github_token": "${{ secrets.GITHUB_TOKEN }}"
+          }'
